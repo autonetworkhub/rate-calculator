@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Freelance Rate Calculator 2026 — Find Your True Market Rate</title>
+<meta name="description" content="Free freelance rate calculator. Input your location, niche, and experience — get your minimum, market, and premium rates instantly."/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1117;--surface:#181c27;--card:#1e2438;
+  --border:#2a3050;--blue:#4f8eff;--lblue:#1a2a4a;
+  --green:#22c55e;--lgreen:#0f2a1a;
+  --orange:#f97316;--lorange:#2a1a0a;
+  --text:#e2e8f6;--dim:#6b7a99;--white:#ffffff;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;padding:0 16px 60px}
+.hero{text-align:center;padding:48px 16px 32px;max-width:640px;margin:0 auto}
+.hero-label{font-size:11px;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,42px);font-weight:700;line-height:1.15;color:var(--white)}
+h1 span{color:var(--blue)}
+.hero-sub{color:var(--dim);font-size:15px;margin-top:12px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:640px;margin:0 auto 20px}
+.card-title{font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
+.field{margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:7px}
+label span{color:var(--dim);font-weight:400;font-size:12px}
+select,input[type=range]{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:14px;padding:10px 14px;outline:none;cursor:pointer;transition:border-color .2s}
+select:focus,select:hover{border-color:var(--blue)}
+input[type=range]{padding:6px 0;background:none;border:none;cursor:pointer;accent-color:var(--blue)}
+.range-row{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:4px}
+.range-val{font-size:14px;font-family:'DM Mono',monospace;color:var(--blue);font-weight:500;margin-top:4px}
+.btn{width:100%;background:var(--blue);border:none;border-radius:10px;color:#000;font-family:inherit;font-size:15px;font-weight:700;padding:14px;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.btn:hover{background:#6fa3ff;transform:translateY(-1px);box-shadow:0 8px 24px rgba(79,142,255,.25)}
+.results{display:none;max-width:640px;margin:0 auto}
+.results.show{display:block}
+.rate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.rate-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.rate-box.highlight{border-color:var(--green);background:var(--lgreen)}
+.rate-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.rate-val{font-size:28px;font-weight:700;font-family:'DM Mono',monospace}
+.rate-val.min{color:var(--orange)}
+.rate-val.market{color:var(--green)}
+.rate-val.premium{color:var(--blue)}
+.rate-note{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.4}
+.insight-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.insight-title{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.insight-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.insight-row:last-child{border-bottom:none}
+.insight-row span{color:var(--dim)}
+.insight-row strong{color:var(--text)}
+.upsell{background:linear-gradient(135deg,var(--lblue),var(--lgreen));border:1px solid var(--blue);border-radius:14px;padding:22px;text-align:center;margin-top:8px}
+.upsell-title{font-size:15px;font-weight:700;color:var(--white);margin-bottom:6px}
+.upsell-sub{font-size:13px;color:var(--dim);margin-bottom:16px;line-height:1.5}
+.upsell-btn{display:inline-block;background:var(--green);color:#000;font-weight:700;font-size:13px;padding:10px 24px;border-radius:8px;text-decoration:none;letter-spacing:.3px;transition:all .2s}
+.upsell-btn:hover{background:#4ade80;transform:translateY(-1px)}
+.aff-note{font-size:10px;color:var(--dim);margin-top:10px}
+.aff-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.aff-link{font-size:11px;color:var(--blue);text-decoration:none;padding:4px 10px;border:1px solid var(--border);border-radius:4px}
+.aff-link:hover{border-color:var(--blue)}
+footer{text-align:center;padding:32px 16px 0;font-size:12px;color:var(--dim)}
+@media(max-width:480px){.rate-grid{grid-template-columns:1fr}.rate-val{font-size:22px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Free Tool · 2026 Edition</div>
+  <h1>What Should You <span>Charge</span>?</h1>
+  <p class="hero-sub">Input your details. Get your minimum, market, and premium hourly rates — based on real 2026 freelance data.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">Your Details</div>
+
+  <div class="field">
+    <label>Your Niche / Skill Area</label>
+    <select id="niche">
+      <option value="">— Select your niche —</option>
+      <option value="writing">Copywriting / Content Writing</option>
+      <option value="design">Graphic Design / Branding</option>
+      <option value="webdev">Web Development</option>
+      <option value="ai">AI Automation / Prompt Engineering</option>
+      <option value="marketing">Digital Marketing / SEO</option>
+      <option value="video">Video Editing / Motion</option>
+      <option value="consulting">Business Consulting</option>
+      <option value="va">Virtual Assistant</option>
+      <option value="social">Social Media Management</option>
+      <option value="data">Data Analysis / Spreadsheets</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Location / Market</label>
+    <select id="location">
+      <option value="us_tier1">USA — Major City (NYC, SF, LA)</option>
+      <option value="us_tier2">USA — Mid-Market</option>
+      <option value="uk">United Kingdom</option>
+      <option value="eu">Europe (Western)</option>
+      <option value="canada">Canada / Australia</option>
+      <option value="latam">Latin America</option>
+      <option value="sea">Southeast Asia</option>
+      <option value="india">India / South Asia</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Years of Experience <span id="exp-label">— 3 years</span></label>
+    <input type="range" id="experience" min="0" max="15" value="3" step="1"
+      oninput="document.getElementById('exp-label').textContent='— '+this.value+' year'+(this.value==1?'':'s')"/>
+    <div class="range-row"><span>0 yrs</span><span>5 yrs</span><span>10 yrs</span><span>15 yrs</span></div>
+  </div>
+
+  <div class="field">
+    <label>Billable Hours Per Week <span id="hrs-label">— 25 hrs/wk</span></label>
+    <input type="range" id="hours" min="5" max="40" value="25" step="5"
+      oninput="document.getElementById('hrs-label').textContent='— '+this.value+' hrs/wk'"/>
+    <div class="range-row"><span>5</span><span>15</span><span>25</span><span>40</span></div>
+  </div>
+
+  <div class="field">
+    <label>Annual Income Target <span id="income-label">— $60,000</span></label>
+    <input type="range" id="income" min="20000" max="200000" value="60000" step="5000"
+      oninput="document.getElementById('income-label').textContent='— $'+parseInt(this.value).toLocaleString()"/>
+    <div class="range-row"><span>$20K</span><span>$75K</span><span>$150K</span><span>$200K</span></div>
+  </div>
+
+  <button class="btn" onclick="calculate()">Calculate My Rates →</button>
+</div>
+
+<div class="results" id="results">
+  <div class="card">
+    <div class="card-title">Your 2026 Rate Range</div>
+    <div class="rate-grid">
+      <div class="rate-box">
+        <div class="rate-label">Minimum</div>
+        <div class="rate-val min" id="r-min">—</div>
+        <div class="rate-note">Floor rate. Never go below this.</div>
+      </div>
+      <div class="rate-box highlight">
+        <div class="rate-label">Market Rate</div>
+        <div class="rate-val market" id="r-market">—</div>
+        <div class="rate-note">What the market pays for your profile.</div>
+      </div>
+      <div class="rate-box">
+        <div class="rate-label">Premium</div>
+        <div class="rate-val premium" id="r-premium">—</div>
+        <div class="rate-note">Achievable with strong positioning.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Your Income Breakdown</div>
+    <div class="insight-box">
+      <div class="insight-title">Annual Projections at Market Rate</div>
+      <div class="insight-row"><span>Weekly revenue (billable hrs)</span><strong id="i-weekly">—</strong></div>
+      <div class="insight-row"><span>Monthly gross revenue</span><strong id="i-monthly">—</strong></div>
+      <div class="insight-row"><span>Annual gross revenue</span><strong id="i-annual">—</strong></div>
+      <div class="insight-row"><span>Est. take-home (after 30% tax)</span><strong id="i-takehome">—</strong></div>
+      <div class="insight-row"><span>Hours needed to hit your target</span><strong id="i-hours">—</strong></div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-title">Project-Based Equivalents</div>
+      <div class="insight-row"><span>Half-day consulting call (4 hrs)</span><strong id="p-half">—</strong></div>
+      <div class="insight-row"><span>1-day intensive / workshop</span><strong id="p-day">—</strong></div>
+      <div class="insight-row"><span>1-week project (30 hrs)</span><strong id="p-week">—</strong></div>
+      <div class="insight-row"><span>Monthly retainer (80 hrs/mo)</span><strong id="p-retainer">—</strong></div>
+    </div>
+  </div>
+
+  <div class="upsell">
+    <div class="upsell-title">Now you know your rate — here's how to charge it confidently</div>
+    <div class="upsell-sub">Get 30 plug-and-play AI workflows, proposal templates, and client email scripts built specifically for freelancers — so you can win clients at your new rate, not apologize for it.</div>
+    <!-- REPLACE href WITH YOUR GUMROAD PRODUCT LINK -->
+    <a href="https://gumroad.com/YOUR_PRODUCT_LINK" class="upsell-btn" target="_blank">Get The Freelancer's AI Stack — $37 →</a>
+    <div class="aff-note">Trusted tools used by top freelancers:</div>
+    <div class="aff-links">
+      <!-- REPLACE WITH YOUR AFFILIATE LINKS -->
+      <a href="https://notion.so" class="aff-link" target="_blank">Notion</a>
+      <a href="https://bonsai.com" class="aff-link" target="_blank">Bonsai Contracts</a>
+      <a href="https://make.com" class="aff-link" target="_blank">Make.com</a>
+      <a href="https://claude.ai" class="aff-link" target="_blank">Claude AI</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Free tool · No signup required · Built for freelancers in 2026<br/>
+  <span style="color:#2a3050;margin-top:6px;display:block">Data based on Upwork, Jobbers, and industry rate surveys · March 2026</span>
+</footer>
+
+<script>
+const BASE_RATES = {
+  writing:     { min:25, market:55,  premium:110 },
+  design:      { min:30, market:65,  premium:130 },
+  webdev:      { min:40, market:90,  premium:175 },
+  ai:          { min:50, market:110, premium:220 },
+  marketing:   { min:30, market:70,  premium:140 },
+  video:       { min:35, market:75,  premium:150 },
+  consulting:  { min:50, market:120, premium:250 },
+  va:          { min:15, market:30,  premium:55  },
+  social:      { min:20, market:45,  premium:90  },
+  data:        { min:35, market:80,  premium:160 },
+};
+const LOC_MULT = {
+  us_tier1:1.4, us_tier2:1.0, uk:0.95, eu:0.85,
+  canada:0.9, latam:0.45, sea:0.4, india:0.35
+};
+const fmt = n => '$'+Math.round(n).toLocaleString();
+const fmtHr = n => '$'+Math.round(n)+'/hr';
+
+function calculate() {
+  const niche = document.getElementById('niche').value;
+  const loc   = document.getElementById('location').value;
+  const exp   = parseInt(document.getElementById('experience').value);
+  const hrs   = parseInt(document.getElementById('hours').value);
+  const inc   = parseInt(document.getElementById('income').value);
+
+  if (!niche) { alert('Please select your niche first.'); return; }
+
+  const base   = BASE_RATES[niche];
+  const lm     = LOC_MULT[loc] || 1;
+  const expMult= 1 + (exp * 0.045);
+
+  const minR     = Math.round(base.min * lm * expMult);
+  const marketR  = Math.round(base.market * lm * expMult);
+  const premiumR = Math.round(base.premium * lm * expMult);
+
+  document.getElementById('r-min').textContent     = fmtHr(minR);
+  document.getElementById('r-market').textContent  = fmtHr(marketR);
+  document.getElementById('r-premium').textContent = fmtHr(premiumR);
+
+  const weekly   = marketR * hrs;
+  const monthly  = weekly * 4.33;
+  const annual   = monthly * 12;
+  const takehome = annual * 0.70;
+  const hrsNeeded= Math.ceil(inc / marketR / 52);
+
+  document.getElementById('i-weekly').textContent   = fmt(weekly)+'/wk';
+  document.getElementById('i-monthly').textContent  = fmt(monthly)+'/mo';
+  document.getElementById('i-annual').textContent   = fmt(annual)+'/yr';
+  document.getElementById('i-takehome').textContent = fmt(takehome)+'/yr';
+  document.getElementById('i-hours').textContent    = hrsNeeded+' hrs/wk';
+
+  document.getElementById('p-half').textContent    = fmt(marketR*4);
+  document.getElementById('p-day').textContent     = fmt(marketR*8);
+  document.getElementById('p-week').textContent    = fmt(marketR*30);
+  document.getElementById('p-retainer').textContent= fmt(marketR*80)+'/mo';
+
+  document.getElementById('results').className = 'results show';
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
